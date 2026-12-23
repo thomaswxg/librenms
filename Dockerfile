@@ -16,6 +16,7 @@ RUN composer install \
     --no-dev \
     --no-scripts \
     --no-autoloader \
+    --ignore-platform-reqs \
     --prefer-dist \
     --no-interaction
 
