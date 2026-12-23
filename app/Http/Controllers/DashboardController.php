@@ -178,7 +178,7 @@ class DashboardController extends Controller implements HasMiddleware
 
         return new JsonResponse([
             'status' => 'ok',
-            'message' => 'Dashboard ' . htmlentities($name) . ' created',
+            'message' => __('Dashboard :name created', ['name' => htmlentities($name)]),
             'dashboard_id' => $dashboard->dashboard_id,
         ]);
     }
@@ -197,7 +197,7 @@ class DashboardController extends Controller implements HasMiddleware
 
         return new JsonResponse([
             'status' => 'ok',
-            'message' => 'Dashboard ' . htmlentities($dashboard->dashboard_name) . ' updated',
+            'message' => __('Dashboard :name updated', ['name' => htmlentities($dashboard->dashboard_name)]),
         ]);
     }
 
@@ -210,7 +210,7 @@ class DashboardController extends Controller implements HasMiddleware
 
         return new JsonResponse([
             'status' => 'ok',
-            'message' => 'Dashboard deleted',
+            'message' => __('Dashboard deleted'),
         ]);
     }
 
@@ -240,13 +240,13 @@ class DashboardController extends Controller implements HasMiddleware
 
             return response()->json([
                 'status' => 'ok',
-                'message' => 'Dashboard copied',
+                'message' => __('Dashboard copied'),
             ]);
         }
 
         return response()->json([
             'status' => 'error',
-            'message' => 'ERROR: Could not copy Dashboard',
+            'message' => __('ERROR: Could not copy Dashboard'),
         ]);
     }
 

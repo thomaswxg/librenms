@@ -76,12 +76,9 @@
     empty($bgp_down) &&
     empty($devices_uptime)
 )
-    <h5>Nothing here yet</h5>
+    <h5>{{ __('Nothing here yet') }}</h5>
     <p class=welcome>
-        This is where status notifications about devices and services would normally go.
-        You might have none because you run such a great network, or perhaps you've just started using {{ LibrenmsConfig::get('project_name') }}
-        If you're new to {{ LibrenmsConfig::get('project_name') }}, you might
-        want to start by adding one or more devices in the Devices menu.
+        {{ __("This is where status notifications about devices and services would normally go. You might have none because you run such a great network, or perhaps you've just started using :project_name. If you're new to :project_name, you might want to start by adding one or more devices in the Devices menu.", ['project_name' => LibrenmsConfig::get('project_name')]) }}
     </p>
 @endif
 

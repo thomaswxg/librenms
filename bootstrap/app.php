@@ -20,6 +20,8 @@ return Application::configure(basePath: dirname(__DIR__))
                 ->name('api.v1.')
                 ->middleware('api.v1')
                 ->group(base_path('routes/api-v1.php'));
+
+            require base_path('routes/custom.php');
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {

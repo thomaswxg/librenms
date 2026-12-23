@@ -3,6 +3,9 @@
             <a class="navbar-brand" href="{{ route('home') }}">
                 <x-logo responsive="lg" class="tw:h-full tw:max-w-[170px]" />
             </a>
+            <button type="button" id="lnms-sidebar-toggle" class="tw:hidden tw:lg:inline-flex tw:items-center tw:justify-center tw:h-8 tw:w-8 tw:rounded-md tw:border tw:border-slate-200 tw:bg-transparent tw:text-slate-500 hover:tw:bg-slate-100 tw:dark:border-dark-gray-100 tw:dark:text-dark-white-300 dark:hover:tw:bg-dark-gray-300" title="{{ __('Toggle navigation') }}" aria-label="{{ __('Toggle navigation') }}">
+                <i class="fa fa-bars" aria-hidden="true"></i>
+            </button>
             <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navHeaderCollapse">
                 <span class="sr-only">{{ __('Toggle navigation') }}</span>
                 <span class="icon-bar"></span>
@@ -40,8 +43,11 @@
                         <li role="presentation" class="divider"></li>
                         @can('viewAny', \App\Models\Port::class)
                         <li><a href="{{ route('search') }}"><i class="fa fa-magnifying-glass fa-fw fa-lg" aria-hidden="true"></i> {{ __('search.title') }}</a></li>
-                        <li role="presentation" class="divider"></li>
                         @endcan
+                        @can('viewAny', \App\Models\Device::class)
+                        <li><a href="{{ route('reports.index') }}"><i class="fa fa-file-text-o fa-fw fa-lg" aria-hidden="true"></i> {{ __('Report Center') }}</a></li>
+                        @endcan
+                        <li role="presentation" class="divider"></li>
                         @if(Gate::allows('plugin.admin') || $has_v1_plugins || $has_v2_plugins)
                         <li class="dropdown-submenu">
                             <a><i class="fa fa-plug fa-fw fa-lg" aria-hidden="true"></i> {{ __('Plugins') }}</a>
@@ -192,6 +198,8 @@
                         @can('device.create')
                         <li><a href="{{ route('device.add') }}"><i class="fa fa-plus fa-fw fa-lg"
                                                               aria-hidden="true"></i> {{ __('Add Device') }}</a></li>
+                        <li><a href="{{ route('devices.import.index') }}"><i class="fa fa-upload fa-fw fa-lg"
+                                                              aria-hidden="true"></i> {{ __('Batch Import Devices') }}</a></li>
                         @endcan
                         @can('device.delete')
                         <li><a href="{{ route('device.delete') }}"><i class="fa fa-trash fa-fw fa-lg"
@@ -1037,6 +1045,13 @@
     }
 
     $(document).ready(function(){
+        if (localStorage.getItem('lnms_sidebar_collapsed') === '1') {
+            document.body.classList.add('lnms-sidebar-collapsed');
+        }
+        $('#lnms-sidebar-toggle').on('click', function () {
+            document.body.classList.toggle('lnms-sidebar-collapsed');
+            localStorage.setItem('lnms_sidebar_collapsed', document.body.classList.contains('lnms-sidebar-collapsed') ? '1' : '0');
+        });
         repositionSearch();
         window.addEventListener('resize', repositionSearch);
 

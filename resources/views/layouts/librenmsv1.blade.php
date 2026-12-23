@@ -112,7 +112,7 @@
     @endauth
     @yield('javascript')
 </head>
-<body>
+<body class="{{ (request()->input('bare') != 'yes' && !empty($show_menu)) ? 'lnms-sidebar-layout' : '' }}">
 @if(Auth::check())
     <script>
         // only update resolution if it doesn't match what is stored in the session

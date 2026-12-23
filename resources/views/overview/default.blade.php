@@ -4,6 +4,9 @@
 
 @section('content')
 <div class="container-fluid">
+@if (!request()->boolean('classic') && !$bare)
+    @include('overview.cockpit')
+@else
 @include('alerts.modals.ack')
 @include('alerts.modals.notes')
 @include('alerts.modals.details')
@@ -162,9 +165,11 @@
 @endif
 <span class="message" id="message"></span>
 <div class="grid-stack"></div>
+@endif
 </div>
 @endsection
 
+@if (request()->boolean('classic') || $bare)
 @section('javascript')
 <script src="{{ asset('js/raphael.min.js?ver=05072021') }}"></script>
 <script src="{{ asset('js/justgage.min.js?ver=05072021') }}"></script>
@@ -674,3 +679,4 @@
     });
 </script>
 @endpush
+@endif

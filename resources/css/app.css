@@ -1,4 +1,5 @@
 @import './toast.css';
+@import './sidebar-layout.css';
 @import "tailwindcss" prefix(tw);
 @import "../../html/css/bootstrap.min.css" layer(components);
 
