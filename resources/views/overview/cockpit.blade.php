@@ -280,7 +280,7 @@
         <div class="tw:rounded-xl tw:border tw:border-slate-200 tw:bg-white tw:p-4 tw:shadow-xs tw:dark:border-dark-gray-200 tw:dark:bg-dark-gray-400">
             <div class="tw:mb-3 tw:flex tw:items-center tw:justify-between">
                 <h2 class="tw:m-0 tw:text-sm tw:font-semibold tw:text-slate-900 tw:dark:text-dark-white-100">核心拓扑预览</h2>
-                <a href="{{ route('maps.netmap') }}" class="tw:text-xs tw:text-blue-600 hover:tw:underline tw:dark:text-blue-400">打开全网拓扑 →</a>
+                <a href="{{ route('maps.network') }}" class="tw:text-xs tw:text-blue-600 hover:tw:underline tw:dark:text-blue-400">打开全网拓扑 →</a>
             </div>
             <div class="tw:mb-3 tw:flex tw:flex-wrap tw:gap-1.5" x-show="(data?.topology_preview?.maps || []).length > 0">
                 <template x-for="m in (data?.topology_preview?.maps || [])" :key="m.id">

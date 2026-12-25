@@ -8,7 +8,7 @@
         x-data="{
             previewUrl: @js(route('devices.import.preview')),
             storeUrl: @js(route('devices.import.store')),
-            taskBaseUrl: @js(url('/devices/import/tasks')),
+            taskBaseUrl: @js(url('/device-import/tasks')),
             csrf: @js(csrf_token()),
             secretId: '',
             filename: '',

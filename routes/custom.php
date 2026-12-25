@@ -16,10 +16,10 @@ Route::middleware(['web', 'auth'])->group(function (): void {
     Route::get('/reports/data', [ReportCenterController::class, 'data'])->name('reports.data');
     Route::get('/reports/export', [ReportCenterController::class, 'export'])->name('reports.export');
 
-    // 批量设备导入
-    Route::get('/devices/import', [DeviceImportController::class, 'index'])->name('devices.import.index');
-    Route::get('/devices/import/template', [DeviceImportController::class, 'template'])->name('devices.import.template');
-    Route::post('/devices/import/preview', [DeviceImportController::class, 'preview'])->name('devices.import.preview');
-    Route::post('/devices/import', [DeviceImportController::class, 'store'])->name('devices.import.store');
-    Route::get('/devices/import/tasks/{task}', [DeviceImportController::class, 'show'])->name('devices.import.show');
+    // 批量设备导入（避免与 devices/{view?}/{graph?}/{vars?} 通配路由冲突）
+    Route::get('/device-import', [DeviceImportController::class, 'index'])->name('devices.import.index');
+    Route::get('/device-import/template', [DeviceImportController::class, 'template'])->name('devices.import.template');
+    Route::post('/device-import/preview', [DeviceImportController::class, 'preview'])->name('devices.import.preview');
+    Route::post('/device-import', [DeviceImportController::class, 'store'])->name('devices.import.store');
+    Route::get('/device-import/tasks/{task}', [DeviceImportController::class, 'show'])->name('devices.import.show');
 });

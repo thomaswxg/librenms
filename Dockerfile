@@ -35,9 +35,15 @@ ENV APP_LOCALE=zh-CN \
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
+    default-mysql-client \
     fping \
     git \
     iputils-ping \
+    libfreetype6 \
+    libjpeg62-turbo \
+    libpng16-16 \
+    libwebp7 \
+    libzip4 \
     mtr-tiny \
     nginx \
     python3 \

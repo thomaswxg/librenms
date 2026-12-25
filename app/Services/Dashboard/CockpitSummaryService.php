@@ -8,6 +8,7 @@ use App\Models\Alert;
 use App\Models\Availability;
 use App\Models\CustomMap;
 use App\Models\Device;
+use App\Models\DeviceStats;
 use App\Models\Eventlog;
 use App\Models\Link;
 use App\Models\Port;
@@ -146,7 +147,7 @@ class CockpitSummaryService
                 'state' => (int) $row->state,
                 'acknowledged' => (int) $row->state === AlertState::ACKNOWLEDGED,
                 'timestamp' => $row->timestamp ? Carbon::parse((string) $row->timestamp)->toIso8601String() : null,
-                'device_url' => route('device', ['device' => $row->device_id]),
+                'device_url' => route('device.overview', ['device' => $row->device_id]),
             ];
         })->values()->all();
 
@@ -239,7 +240,7 @@ class CockpitSummaryService
                     'total_bps' => round($inBps + $outBps, 2),
                     'utilization_pct' => $utilPct,
                     'port_url' => route('device.port', ['device' => $port->device_id, 'port' => $port->port_id]),
-                    'device_url' => route('device', ['device' => $port->device_id]),
+                    'device_url' => route('device.overview', ['device' => $port->device_id]),
                 ];
             })
             ->values()
@@ -253,6 +254,7 @@ class CockpitSummaryService
     {
         return Device::hasAccess($user)
             ->isUp()
+            ->with(['stats:device_id,ping_rtt_last'])
             ->select([
                 'device_id',
                 'hostname',
@@ -261,22 +263,25 @@ class CockpitSummaryService
                 'os',
                 'hardware',
                 'status',
-                'last_ping_timetaken',
                 'uptime',
             ])
-            ->orderByDesc('last_ping_timetaken')
+            ->orderByDesc(
+                DeviceStats::select('ping_rtt_last')->whereColumn('device_stats.device_id', 'devices.device_id')
+            )
             ->limit(6)
             ->get()
             ->map(function (Device $device): array {
+                $pingRtt = $device->stats?->ping_rtt_last;
+
                 return [
                     'device_id' => $device->device_id,
                     'name' => $device->shortDisplayName(),
                     'os' => (string) ($device->os ?? ''),
                     'hardware' => (string) ($device->hardware ?? ''),
-                    'ping_ms' => $device->last_ping_timetaken !== null ? round((float) $device->last_ping_timetaken, 2) : null,
+                    'ping_ms' => $pingRtt !== null ? round((float) $pingRtt, 2) : null,
                     'uptime' => (int) ($device->uptime ?? 0),
                     'status' => (bool) $device->status,
-                    'url' => route('device', ['device' => $device->device_id]),
+                    'url' => route('device.overview', ['device' => $device->device_id]),
                 ];
             })
             ->values()
@@ -303,7 +308,7 @@ class CockpitSummaryService
                     'message' => (string) ($event->message ?? ''),
                     'severity' => (int) ($event->severity ?? 0),
                     'datetime' => $event->datetime ? Carbon::parse((string) $event->datetime)->toIso8601String() : null,
-                    'device_url' => $event->device_id ? route('device', ['device' => $event->device_id]) : null,
+                    'device_url' => $event->device_id ? route('device.overview', ['device' => $event->device_id]) : null,
                 ];
             })
             ->values()

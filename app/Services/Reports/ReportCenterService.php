@@ -137,7 +137,8 @@ class ReportCenterService
         $downCount = (clone $query)->isDown()->count();
 
         $devices = $query
-            ->select(['device_id', 'hostname', 'sysName', 'display', 'os', 'hardware', 'status', 'disabled', 'ignore', 'last_ping_timetaken', 'uptime'])
+            ->with(['stats:device_id,ping_rtt_last'])
+            ->select(['device_id', 'hostname', 'sysName', 'display', 'os', 'hardware', 'status', 'disabled', 'ignore', 'uptime'])
             ->orderBy('status')
             ->orderBy('hostname')
             ->limit($limit)
@@ -151,6 +152,7 @@ class ReportCenterService
 
         $rows = $devices->map(function (Device $device) use ($availMap): array {
             $avail = $availMap->get($device->device_id);
+            $pingRtt = $device->stats?->ping_rtt_last;
 
             return [
                 'device_id' => $device->device_id,
@@ -161,9 +163,9 @@ class ReportCenterService
                 'status' => (bool) $device->status,
                 'status_label' => $device->disabled ? '已停用' : ($device->status ? '在线' : '离线'),
                 'availability_24h' => $avail !== null ? round((float) $avail, 2) : null,
-                'ping_ms' => $device->last_ping_timetaken !== null ? round((float) $device->last_ping_timetaken, 2) : null,
+                'ping_ms' => $pingRtt !== null ? round((float) $pingRtt, 2) : null,
                 'uptime' => (int) ($device->uptime ?? 0),
-                'url' => route('device', ['device' => $device->device_id]),
+                'url' => route('device.overview', ['device' => $device->device_id]),
             ];
         })->values()->all();
 
@@ -303,7 +305,7 @@ class ReportCenterService
                     'state' => $stateInt,
                     'state_label' => $stateLabel,
                     'time_logged' => (string) $row->time_logged,
-                    'device_url' => route('device', ['device' => $row->device_id]),
+                    'device_url' => route('device.overview', ['device' => $row->device_id]),
                 ];
             })
             ->values()
